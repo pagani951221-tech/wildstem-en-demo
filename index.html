@@ -1,232 +1,140 @@
 <!DOCTYPE html>
-<html lang="en" class="pre">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Wildstem Flowers — Concept demo</title>
-<meta name="description" content="Concept demo website for a fictional small florist. Not a real business.">
+<title>Wildstem Flowers, bouquets and wedding flowers (fictional demo)</title>
+<meta name="description" content="Demo website for a fictional florist: this week's stems with sample prices, a bunch you can put together yourself, delivery times and wedding flowers. Not a real business.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#F2ECEC">
-<script>try{if(sessionStorage.getItem('wildstem-intro'))document.documentElement.classList.add('seen')}catch(e){}</script>
+<meta name="theme-color" content="#E8E9F2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="img/hero.jpg">
-<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="sprig" viewBox="0 0 40 80"><path d="M20 78C19 58 22 40 20 6M20 52c-7-2-12-8-13-16 7 1 12 7 13 16zM20 34c7-2 11-8 12-15-7 1-11 6-12 15z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="5" r="3.2" fill="currentColor"/></symbol>
-</svg>
+<a class="skip" href="#buckets">Skip to this week’s stems</a>
 
-<div class="intro" aria-hidden="true">
-  <div class="intro-in">
-    <svg class="intro-stem" viewBox="0 0 120 200" width="136" fill="none" stroke-linecap="round" stroke-linejoin="round">
-      <path class="i-line" pathLength="1" d="M62 198C56 160 70 128 60 96S58 64 60 52"/>
-      <path class="i-line i-leaf" pathLength="1" d="M61 132c-14-3-24-14-26-28 14 2 24 12 26 28z"/>
-      <path class="i-line i-leaf2" pathLength="1" d="M60 104c12-4 20-13 21-25-12 2-20 11-21 25z"/>
-      <g class="i-bloom">
-        <ellipse class="i-p" cx="60" cy="34" rx="9" ry="17"/>
-        <ellipse class="i-p" cx="60" cy="34" rx="9" ry="17" transform="rotate(60)"/>
-        <ellipse class="i-p" cx="60" cy="34" rx="9" ry="17" transform="rotate(120)"/>
-        <ellipse class="i-p" cx="60" cy="34" rx="9" ry="17" transform="rotate(180)"/>
-        <ellipse class="i-p" cx="60" cy="34" rx="9" ry="17" transform="rotate(240)"/>
-        <ellipse class="i-p" cx="60" cy="34" rx="9" ry="17" transform="rotate(300)"/>
-        <circle class="i-c" cx="60" cy="46" r="7"/>
-      </g>
-    </svg>
-    <p class="intro-mark" aria-label="Wildstem"><span>W</span><span>i</span><span>l</span><span>d</span><span>s</span><span>t</span><span>e</span><span>m</span></p>
-    <p class="intro-sub"><span>Flowers · Concept demo</span></p>
+<main>
+  <div class="counter">
+    <div class="intro">
+      <p class="brand">Wildstem Flowers <small>Fictional demo</small></p>
+      <h1>Flowers, bouquets and wedding work</h1>
+      <nav aria-label="Main"><a href="#list">Stem prices</a><a href="#weddings">Weddings</a><a href="#delivery">Delivery</a><a href="#hours">Hours</a></nav>
+    </div>
+    <section class="bunch" aria-labelledby="bunch-h">
+      <div class="pieces" id="pieces" role="img" aria-label="Your bunch"></div>
+      <div>
+        <h2 id="bunch-h">Your bunch</h2>
+        <p id="what" aria-live="polite"></p>
+        <p class="price" id="price"></p>
+        <p id="when"></p>
+        <p class="start">Start from <button type="button" data-set="pinks">pinks</button> <button type="button" data-set="whites">whites</button> <button type="button" data-set="oranges">oranges</button> <button type="button" data-set="">nothing</button></p>
+      </div>
+    </section>
   </div>
-</div>
-<div class="progress" aria-hidden="true"><i></i></div>
-<div class="cursor hide" aria-hidden="true"><i class="c-dot"></i><i class="c-ring"><span>Open</span></i></div>
 
-<header class="nav">
-  <a class="brand" href="#top"><svg width="16" height="32" aria-hidden="true"><use href="#sprig"/></svg>Wildstem</a>
-  <nav aria-label="Main">
-    <a href="#stems">Four stems</a>
-    <a href="#work">What we make</a>
-    <a href="#build">Build a bouquet</a>
-    <a href="#visit">Visit</a>
-  </nav>
-  <a class="btn btn-sm mag" href="#build">Order</a>
-</header>
+  <section class="buckets" id="buckets" aria-label="In the buckets this week. Press a flower to add a stem to your bunch.">
+    <ul data-pan>
+      <li><button type="button" data-k="poppy" data-price="3.50" data-one="Iceland poppy" data-many="Iceland poppies" data-y="0 60"><img src="img/stems/poppy.jpg" alt="" width="300" height="714" decoding="async"><b>Iceland poppy</b><span>$3.50</span></button><button type="button" class="less" data-less="poppy" aria-label="Take out one Iceland poppy" hidden>&minus; <i></i></button></li>
+      <li><button type="button" data-k="feverfew" data-price="2.50" data-one="feverfew" data-many="feverfew" data-y="10 45"><img src="img/stems/feverfew.jpg" alt="" width="300" height="714" decoding="async"><b>Feverfew</b><span>$2.50</span></button><button type="button" class="less" data-less="feverfew" aria-label="Take out one feverfew" hidden>&minus; <i></i></button></li>
+      <li><button type="button" data-k="white-rose" data-price="4" data-one="white rose" data-many="white roses" data-y="20 85"><img src="img/stems/white-rose.jpg" alt="" width="300" height="714" decoding="async"><b>White rose</b><span>$4</span></button><button type="button" class="less" data-less="white-rose" aria-label="Take out one white rose" hidden>&minus; <i></i></button></li>
+      <li><button type="button" data-k="hydrangea" data-price="9" data-one="hydrangea" data-many="hydrangeas" data-y="5 30"><img src="img/stems/hydrangea.jpg" alt="" width="300" height="714" decoding="async"><b>Hydrangea</b><span>$9</span></button><button type="button" class="less" data-less="hydrangea" aria-label="Take out one hydrangea" hidden>&minus; <i></i></button></li>
+      <li><button type="button" data-k="sea-holly" data-price="4" data-one="sea holly" data-many="sea holly" data-y="0 15"><img src="img/stems/sea-holly.jpg" alt="" width="300" height="714" decoding="async"><b>Sea holly</b><span>$4</span></button><button type="button" class="less" data-less="sea-holly" aria-label="Take out one sea holly" hidden>&minus; <i></i></button></li>
+      <li><button type="button" data-k="eucalyptus" data-price="3" data-one="eucalyptus" data-many="eucalyptus" data-y="0 20"><img src="img/stems/eucalyptus.jpg" alt="" width="300" height="714" decoding="async"><b>Eucalyptus</b><span>$3</span></button><button type="button" class="less" data-less="eucalyptus" aria-label="Take out one eucalyptus" hidden>&minus; <i></i></button></li>
+      <li><button type="button" data-k="garden-rose" data-price="6.50" data-one="garden rose" data-many="garden roses" data-y="5 35"><img src="img/stems/garden-rose.jpg" alt="" width="300" height="714" decoding="async"><b>Garden rose</b><span>$6.50</span></button><button type="button" class="less" data-less="garden-rose" aria-label="Take out one garden rose" hidden>&minus; <i></i></button></li>
+      <li><button type="button" data-k="spray-rose" data-price="4.50" data-one="spray rose" data-many="spray roses" data-y="75 20"><img src="img/stems/spray-rose.jpg" alt="" width="300" height="714" decoding="async"><b>Spray rose</b><span>$4.50</span></button><button type="button" class="less" data-less="spray-rose" aria-label="Take out one spray rose" hidden>&minus; <i></i></button></li>
+      <li><button type="button" data-k="peony" data-price="8" data-one="peony" data-many="peonies" data-y="0 45"><img src="img/stems/peony.jpg" alt="" width="300" height="714" decoding="async"><b>Peony</b><span>$8</span></button><button type="button" class="less" data-less="peony" aria-label="Take out one peony" hidden>&minus; <i></i></button></li>
+      <li><button type="button" data-k="hypericum" data-price="3" data-one="hypericum" data-many="hypericum" data-y="0 20"><img src="img/stems/hypericum.jpg" alt="" width="300" height="714" decoding="async"><b>Hypericum</b><span>$3</span></button><button type="button" class="less" data-less="hypericum" aria-label="Take out one hypericum" hidden>&minus; <i></i></button></li>
+      <li><button type="button" data-k="carnation" data-price="2.50" data-one="carnation" data-many="carnations" data-y="35 90"><img src="img/stems/carnation.jpg" alt="" width="300" height="714" decoding="async"><b>Carnation</b><span>$2.50</span></button><button type="button" class="less" data-less="carnation" aria-label="Take out one carnation" hidden>&minus; <i></i></button></li>
+      <li><button type="button" data-k="stock" data-price="4" data-one="stock" data-many="stocks" data-y="0 20"><img src="img/stems/stock.jpg" alt="" width="300" height="714" decoding="async"><b>Stock</b><span>$4</span></button><button type="button" class="less" data-less="stock" aria-label="Take out one stock" hidden>&minus; <i></i></button></li>
+      <li><button type="button" data-k="snapdragon" data-price="3.50" data-one="snapdragon" data-many="snapdragons" data-y="50 85"><img src="img/stems/snapdragon.jpg" alt="" width="300" height="714" decoding="async"><b>Snapdragon</b><span>$3.50</span></button><button type="button" class="less" data-less="snapdragon" aria-label="Take out one snapdragon" hidden>&minus; <i></i></button></li>
+      <li><button type="button" data-k="tulip" data-price="2.50" data-one="tulip" data-many="tulips" data-y="16 28"><img src="img/stems/tulip.jpg" alt="" width="300" height="714" decoding="async"><b>Tulip</b><span>$2.50</span></button><button type="button" class="less" data-less="tulip" aria-label="Take out one tulip" hidden>&minus; <i></i></button></li>
+    </ul>
+  </section>
 
-<main id="top">
-  <!-- HERO -->
-  <section class="hero">
-    <p class="eyebrow hero-eye reveal"><span class="dot"></span>Concept demo · fictional florist</p>
-    <h1 class="lines">
-      <span><span>Picked this</span></span>
-      <span class="l2"><span><em>morning,</em></span></span>
-      <span class="l3"><span>tied by hand.</span></span>
-    </h1>
-    <figure class="hero-img">
-      <img src="img/hero.jpg" alt="Pink roses and small orange blooms wrapped in white paper" width="1400" height="1866" fetchpriority="high">
-    </figure>
-    <svg class="hero-vine" viewBox="0 0 300 520" fill="none" aria-hidden="true"><path pathLength="1" d="M18 512C60 430 20 360 80 300s150-40 160-120S180 60 236 12"/><path pathLength="1" d="M74 306c-20-10-30-30-26-52 20 8 30 28 26 52zM196 168c22-2 38-16 42-38-22 2-38 16-42 38z"/></svg>
-    <div class="hero-foot">
-      <p class="lead reveal">Everyday bouquets, event flowers and weddings from one small studio. Whatever came in from the growers this week, arranged loosely, the way it grew.</p>
-      <div class="cta reveal">
-        <a class="btn mag" href="#build">Build a bouquet</a>
-        <a class="link" href="#stems">How we tie one ↓</a>
+  <section class="list" id="list">
+    <h2>In the buckets this week</h2>
+    <div class="cols">
+      <table>
+        <thead><tr><th scope="col">Stem</th><th scope="col">Colour</th><th scope="col" class="r">Price, $</th><th scope="col" class="r">Days in a vase</th><th scope="col">Good to know</th></tr></thead>
+        <tbody>
+        <tr><th scope="row">Iceland poppy</th><td>cream, yellow</td><td class="r">3.50</td><td class="r">5</td><td>Buds open overnight. We sear the ends, so please don’t recut them.</td></tr>
+        <tr><th scope="row">Feverfew</th><td>white</td><td class="r">2.50</td><td class="r">8</td><td>Small daisies, about ten to a stem.</td></tr>
+        <tr><th scope="row">White rose</th><td>white</td><td class="r">4</td><td class="r">7</td><td>Take off any leaf that would sit in the water.</td></tr>
+        <tr><th scope="row">Hydrangea</th><td>pale blue, white</td><td class="r">9</td><td class="r">6</td><td>Drinks more than anything else here. If it droops, put the whole head under water for an hour.</td></tr>
+        <tr><th scope="row">Sea holly</th><td>blue</td><td class="r">4</td><td class="r">14</td><td>Dries well if you hang it upside down.</td></tr>
+        <tr><th scope="row">Eucalyptus</th><td>grey-green</td><td class="r">3</td><td class="r">14</td><td>Smells strongest on the first day.</td></tr>
+        <tr><th scope="row">Garden rose</th><td>old pink</td><td class="r">6.50</td><td class="r">5</td><td>The most scented rose we get, and the shortest lived.</td></tr>
+        <tr><th scope="row">Spray rose</th><td>pink</td><td class="r">4.50</td><td class="r">8</td><td>Three to five roses on each stem.</td></tr>
+        <tr><th scope="row">Peony</th><td>pink</td><td class="r">8</td><td class="r">6</td><td>Sold in bud. Give them two days in a warm room.</td></tr>
+        <tr><th scope="row">Hypericum</th><td>peach berries</td><td class="r">3</td><td class="r">12</td><td>The berries stay on after the flowers around them have finished.</td></tr>
+        <tr><th scope="row">Carnation</th><td>peach</td><td class="r">2.50</td><td class="r">14</td><td>Cut just above a joint, or it can’t drink.</td></tr>
+        <tr><th scope="row">Stock</th><td>peach</td><td class="r">4</td><td class="r">7</td><td>Smells of cloves. Change the water every day.</td></tr>
+        <tr><th scope="row">Snapdragon</th><td>coral</td><td class="r">3.50</td><td class="r">8</td><td>Opens from the bottom up. Pinch off the finished ones.</td></tr>
+        <tr><th scope="row">Tulip</th><td>orange</td><td class="r">2.50</td><td class="r">6</td><td>Keeps growing in the vase, so leave some room above it.</td></tr>
+        </tbody>
+      </table>
+      <div class="next">
+        <h3>Next week</h3>
+        <ul>
+        <li><img src="img/stems/orange-rose.jpg" alt="" width="300" height="714" loading="lazy">Orange rose, 4.50</li>
+        <li><img src="img/stems/white-stock.jpg" alt="" width="300" height="714" loading="lazy">White stock, 4</li>
+        <li><img src="img/stems/chrysanthemum.jpg" alt="" width="300" height="714" loading="lazy">Chrysanthemum, 5</li>
+        <li><img src="img/stems/pink-rose.jpg" alt="" width="300" height="714" loading="lazy">Pink rose, 4</li>
+        </ul>
+        <p>All prices on this page are samples for the demo, per stem in dollars. New flowers come in on Mondays and Thursdays.</p>
       </div>
     </div>
   </section>
 
-  <!-- SIGNATURE: a bouquet in four stems -->
-  <section class="stems" id="stems" aria-label="A bouquet in four stems">
-    <div class="stems-pin">
-      <div class="stems-head">
-        <p class="eyebrow"><svg width="12" height="24" aria-hidden="true"><use href="#sprig"/></svg>A bouquet in four stems</p>
-        <p class="stems-count" aria-hidden="true"><span class="sc-n">1</span><small>/ 4</small></p>
-      </div>
-      <div class="steps">
-        <article class="step on"><h2>Start with <em>one</em> stem.</h2><p>Every bouquet begins with a single focal bloom: this week, garden roses.</p></article>
-        <article class="step"><h2>Let it <em>breathe.</em></h2><p>We lay everything out on the bench first, so each flower gets looked at on its own.</p></article>
-        <article class="step"><h2>Turn and <em>gather.</em></h2><p>Stems cross in a spiral, one at a time, turning the bunch a little with every flower.</p></article>
-        <article class="step"><h2>Tie it <em>by hand.</em></h2><p>One knot of cotton ribbon at the binding point. Then fresh water, and it’s yours.</p></article>
-      </div>
-      <div class="bq" aria-label="Photos: tap to enlarge">
-        <div class="st"><i class="st-line"></i><button class="st-card zoomable" data-full="img/roses.jpg" aria-label="Enlarge photo: garden roses"><img src="img/roses.jpg" alt="" width="1100" height="1955" loading="lazy"></button></div>
-        <div class="st"><i class="st-line"></i><button class="st-card zoomable" data-full="img/stock.jpg" aria-label="Enlarge photo: peach stock and daisies"><img src="img/stock.jpg" alt="" width="1100" height="1650" loading="lazy"></button></div>
-        <div class="st"><i class="st-line"></i><button class="st-card zoomable" data-full="img/poppies.jpg" aria-label="Enlarge photo: white poppies in a vase"><img src="img/poppies.jpg" alt="" width="1100" height="1650" loading="lazy"></button></div>
-        <div class="st"><i class="st-line"></i><button class="st-card zoomable" data-full="img/buckets.jpg" aria-label="Enlarge photo: peonies and roses in buckets"><img src="img/buckets.jpg" alt="" width="1100" height="734" loading="lazy"></button></div>
-        <div class="st"><i class="st-line"></i><button class="st-card zoomable" data-full="img/vase.jpg" aria-label="Enlarge photo: orange roses and snapdragons in a jar"><img src="img/vase.jpg" alt="" width="1100" height="1650" loading="lazy"></button></div>
-        <div class="st"><i class="st-line"></i><button class="st-card zoomable" data-full="img/dried.jpg" aria-label="Enlarge photo: dried posy in peach paper"><img src="img/dried.jpg" alt="" width="1100" height="1650" loading="lazy"></button></div>
-        <div class="st"><i class="st-line"></i><button class="st-card zoomable" data-full="img/wrapped.jpg" aria-label="Enlarge photo: white roses wrapped in kraft paper"><img src="img/wrapped.jpg" alt="" width="1100" height="1466" loading="lazy"></button></div>
-        <svg class="bow" viewBox="0 0 120 70" fill="none" stroke-linecap="round" aria-hidden="true"><path d="M60 30c-18-22-46-24-48-8s30 14 48 8zm0 0c18-22 46-24 48-8s-30 14-48 8zM60 30c-6 14-14 26-26 36M60 30c6 14 14 26 26 36"/><circle cx="60" cy="30" r="5"/></svg>
-      </div>
-      <p class="stems-hint">Tap a photo to enlarge</p>
+  <section class="weddings" id="weddings">
+    <img class="wide" src="img/wedding.jpg" alt="Loose white and green bridal bouquet with eucalyptus and blue sea holly" width="1100" height="734" loading="lazy">
+    <div class="say">
+      <h2>Weddings</h2>
+      <p>Come in with a date, a rough number of guests and one or two pictures you like. We talk for about an hour and you leave with a written list of flowers and a price.</p>
+      <p>We work with what is in season that month. If you have your heart set on peonies, get married in May or June.</p>
+      <p>A quarter of the price holds the date. You can change the numbers until three weeks before.</p>
     </div>
+    <table>
+      <tr><th scope="row">Bridal bouquet</th><td>from $140</td></tr>
+      <tr><th scope="row">Bridesmaid’s bouquet</th><td>from $70</td></tr>
+      <tr><th scope="row">Buttonhole</th><td>$14</td></tr>
+      <tr><th scope="row">Wrist corsage</th><td>$28</td></tr>
+      <tr><th scope="row">Table arrangement</th><td>from $55</td></tr>
+      <tr><th scope="row">Mantel or arch</th><td>from $320</td></tr>
+      <tr><th scope="row">Delivery and setting up</th><td>$90</td></tr>
+    </table>
+    <img class="tall" src="img/mantel.jpg" alt="Loose arrangement of dark leaves, dahlias and trailing ivy in a bronze urn on a wooden mantel" width="1100" height="1650" loading="lazy">
   </section>
 
-  <!-- WHAT WE MAKE -->
-  <section class="work" id="work">
-    <div class="sec-head">
-      <p class="eyebrow"><svg width="12" height="24" aria-hidden="true"><use href="#sprig"/></svg>What we make</p>
-      <h2 class="lines"><span><span>Three kinds</span></span><span><span>of <em>occasion.</em></span></span></h2>
-      <p class="note">Sample services and starting prices for this demo.</p>
+  <section class="foot-info">
+    <div id="delivery">
+      <h2>Delivery</h2>
+      <table>
+        <thead><tr><td></td><th scope="col">Order by</th><th scope="col">Arrives</th></tr></thead>
+        <tr><th scope="row">Monday to Friday</th><td>13:00</td><td>14:00 to 18:00</td></tr>
+        <tr><th scope="row">Saturday</th><td>11:00</td><td>12:00 to 15:00</td></tr>
+        <tr><th scope="row">Sunday</th><td colspan="2">no deliveries</td></tr>
+      </table>
+      <p>$8 inside the city. If nobody is in, we leave the flowers in the shade with a neighbour and text you.</p>
     </div>
-    <ol class="rows">
-      <li class="row reveal">
-        <span class="row-n">01</span>
-        <div class="row-t"><h3>Everyday</h3><p>A loose hand-tied bunch for a kitchen table, a thank-you or a Tuesday. Wrapped in paper, ready in fifteen minutes.</p><b class="row-p">from $38 <small>sample</small></b></div>
-        <button class="row-img zoomable" data-full="img/wrapped.jpg" aria-label="Enlarge photo: everyday bouquet in kraft paper"><img src="img/wrapped.jpg" alt="" width="1100" height="1466" loading="lazy"></button>
-      </li>
-      <li class="row reveal">
-        <span class="row-n">02</span>
-        <div class="row-t"><h3>Events</h3><p>Mantel pieces, long-table runners and a bar arrangement for dinners and launches. We set up and collect.</p><b class="row-p">from $220 <small>sample</small></b></div>
-        <button class="row-img zoomable" data-full="img/mantel.jpg" aria-label="Enlarge photo: arrangement in a bronze urn on a mantel"><img src="img/mantel.jpg" alt="" width="1100" height="1650" loading="lazy"></button>
-      </li>
-      <li class="row reveal">
-        <span class="row-n">03</span>
-        <div class="row-t"><h3>Weddings</h3><p>Bouquets, buttonholes and a few big moments. One consultation, a seasonal flower list, no surprises on the day.</p><b class="row-p">from $650 <small>sample</small></b></div>
-        <button class="row-img zoomable" data-full="img/wedding.jpg" aria-label="Enlarge photo: white and green bridal bouquet"><img src="img/wedding.jpg" alt="" width="1100" height="734" loading="lazy"></button>
-      </li>
-    </ol>
-  </section>
-
-  <!-- BUILD A BOUQUET (interactive) -->
-  <section class="build" id="build">
-    <div class="sec-head">
-      <p class="eyebrow"><svg width="12" height="24" aria-hidden="true"><use href="#sprig"/></svg>Build a bouquet</p>
-      <h2 class="lines"><span><span>Pick a mood,</span></span><span><span>we’ll <em>pick the stems.</em></span></span></h2>
-      <p class="note">Sample prices and delivery schedule for this demo.</p>
+    <div id="hours">
+      <h2>Opening hours</h2>
+      <table>
+        <tr><th scope="row">Monday to Friday</th><td>9:00 to 18:00</td></tr>
+        <tr><th scope="row">Saturday</th><td>9:00 to 15:00</td></tr>
+        <tr><th scope="row">Sunday</th><td>closed</td></tr>
+      </table>
+      <p>4 Example Row, Wildstem Lane (made-up address). A bunch from the buckets takes about ten minutes to tie. Weddings by appointment.</p>
     </div>
-    <div class="bb">
-      <div class="bb-pick">
-        <fieldset>
-          <legend>1. Palette</legend>
-          <div class="chips" id="bb-pal">
-            <button type="button" class="chip" aria-pressed="true" data-v="blush"><i class="sw" style="--a:#E7A3B3;--b:#F6D6DC"></i>Blush</button>
-            <button type="button" class="chip" aria-pressed="false" data-v="white"><i class="sw" style="--a:#FBF8F1;--b:#8DA582"></i>White &amp; green</button>
-            <button type="button" class="chip" aria-pressed="false" data-v="sunset"><i class="sw" style="--a:#EE8A4F;--b:#F4C05E"></i>Sunset</button>
-            <button type="button" class="chip" aria-pressed="false" data-v="wild"><i class="sw" style="--a:#8C6BB0;--b:#E4B04A"></i>Wild</button>
-          </div>
-        </fieldset>
-        <fieldset>
-          <legend>2. Size</legend>
-          <div class="chips" id="bb-size">
-            <button type="button" class="chip" aria-pressed="false" data-v="petite">Petite</button>
-            <button type="button" class="chip" aria-pressed="true" data-v="classic">Classic</button>
-            <button type="button" class="chip" aria-pressed="false" data-v="lush">Lush</button>
-          </div>
-        </fieldset>
-        <fieldset>
-          <legend>3. Delivery day</legend>
-          <div class="chips days" id="bb-day">
-            <button type="button" class="chip" aria-pressed="false" data-v="1">Mon</button>
-            <button type="button" class="chip" aria-pressed="false" data-v="2">Tue</button>
-            <button type="button" class="chip" aria-pressed="false" data-v="3">Wed</button>
-            <button type="button" class="chip" aria-pressed="false" data-v="4">Thu</button>
-            <button type="button" class="chip" aria-pressed="false" data-v="5">Fri</button>
-            <button type="button" class="chip" aria-pressed="false" data-v="6">Sat</button>
-            <button type="button" class="chip" aria-pressed="false" data-v="0">Sun</button>
-          </div>
-        </fieldset>
-        <p class="bb-note"><svg width="14" height="28" aria-hidden="true"><use href="#sprig"/></svg>Florist’s choice of this week’s stems in your palette, wrapped in recycled paper with a card. Delivery inside the city, sample rates included.</p>
-      </div>
-      <div class="bb-out">
-        <svg class="bb-svg" id="bb-svg" viewBox="0 0 320 340" role="img" aria-label="Bouquet preview"></svg>
-        <div aria-live="polite">
-          <p class="bb-name" id="bb-name">Classic · Blush</p>
-          <p class="bb-price"><span id="bb-price">$58</span><small>sample price</small></p>
-          <p class="bb-msg" id="bb-msg"></p>
-        </div>
-        <a class="btn mag" href="#visit">Order this one</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="reviews">
-    <p class="eyebrow">Reviews</p>
-    <div class="review-slot reveal">
-      <svg width="20" height="40" aria-hidden="true"><use href="#sprig"/></svg>
-      <p>Your real Google reviews can appear here.</p>
-      <small>This demo shows no reviews, because the florist isn’t real.</small>
-    </div>
-  </section>
-
-  <section class="visit" id="visit">
-    <div class="sec-head">
-      <p class="eyebrow">Visit the studio</p>
-      <h2 class="lines"><span><span>Come smell</span></span><span><span><em>the buckets.</em></span></span></h2>
-    </div>
-    <div class="visit-grid">
-      <div class="reveal">
-        <p class="open-now" id="open-now"><i></i><span>Checking…</span></p>
-        <dl class="hours">
-          <div data-d="1,2,3,4,5"><dt>Mon – Fri</dt><dd>9:00 – 18:00</dd></div>
-          <div data-d="6"><dt>Saturday</dt><dd>9:00 – 15:00</dd></div>
-          <div data-d="0"><dt>Sunday</dt><dd>Closed</dd></div>
-        </dl>
-      </div>
-      <div class="address reveal">
-        <p class="addr">4 Example Row<br>Wildstem Lane <span class="tag">concept address</span></p>
-        <p>Walk-ins welcome for everyday bunches. Events and weddings by appointment.</p>
-        <a class="btn mag" href="#build">Build a bouquet</a>
-      </div>
-    </div>
+    <img src="img/wrapped.jpg" alt="White roses, chrysanthemum and pale blue hydrangea wrapped in brown paper" width="1100" height="1466" loading="lazy">
   </section>
 </main>
 
-<footer class="foot">
-  <p class="foot-brand">Wildstem<em>Flowers</em></p>
-  <p><strong>Concept demo — not a real business.</strong> Name, address, hours, services and prices are sample content.</p>
-  <p>Photos from <a href="https://unsplash.com">Unsplash</a> (see CREDITS.txt). Website by <a href="https://heipisinging.com/shop">heipisinging.com</a>.</p>
+<footer>
+  <p><strong>Wildstem Flowers is a concept demo, not a real business.</strong> The name, address, hours, services and prices are sample content. Photos are from <a href="https://unsplash.com">Unsplash</a>, credited in CREDITS.txt. Website by <a href="https://heipisinging.com/shop">heipisinging.com</a>.</p>
 </footer>
-
-<dialog class="lightbox" id="lightbox" aria-label="Enlarged photo">
-  <img alt="" id="lb-img">
-  <button class="lb-close" type="button" aria-label="Close">×</button>
-</dialog>
-
-<script src="lenis.min.js" defer></script>
-<script src="smooth.js" defer></script>
-<script src="motion.js" defer></script>
-<script src="builder.js" defer></script>
-<script src="perf.js" defer></script>
+<script src="bunch.js?v=2"></script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-Wildstem Flowers — concept demo (fictional business)
+Wildstem Flowers, concept demo (fictional business)
 
 Photos: Unsplash License (free for commercial use, no attribution required; credited anyway)
 https://unsplash.com/license
@@ -15,5 +15,6 @@ wrapped.jpg / @jessiedaniella        / https://unsplash.com/photos/aiNU4cA4UzQ
 vase.jpg    / @christieckim          / https://unsplash.com/photos/0IsBu45B3T8
 dried.jpg   / @insungpandora         / https://unsplash.com/photos/Vxm213warDA
 
-Fonts: Gloock, Hanken Grotesk (SIL Open Font License, via Google Fonts)
-Scripts: Lenis 1.3.32 (MIT)
+The narrow pictures in img/stems are crops of the photos above. dried.jpg is not used on the page.
+
+Font: Alegreya Sans (SIL Open Font License, via Google Fonts)
