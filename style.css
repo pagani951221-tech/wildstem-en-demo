@@ -35,6 +35,7 @@ nav a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;font
 .bunch h2{margin-bottom:.3em}
 .bunch p+p{margin-top:.35em}
 .price{font-size:1.45rem;font-weight:700}
+.price i{font-style:normal}
 .start button{color:var(--green);text-decoration:underline;text-underline-offset:.18em;min-height:44px;min-width:44px;padding:0 4px}
 .start button:hover{text-decoration-thickness:3px}
 .new{animation:in .28s cubic-bezier(.2,.8,.3,1)}
@@ -109,28 +110,99 @@ footer p{max-width:44em}
   h1{margin-top:6px;font-size:clamp(2.9rem,10.6vw,5.4rem)}
   nav{padding-top:8px}
 }
+.pick,.mini,.hint{display:none}
+@media (max-width:820px),(max-height:500px){
+  .pieces{position:relative;display:block}
+  .scene{position:absolute;left:0;top:0;transform-origin:0 0;transition:transform .5s cubic-bezier(.2,.8,.3,1)}
+  .scene img{position:absolute;left:0;top:0;max-width:none;object-fit:fill;transition:transform .5s cubic-bezier(.2,.8,.3,1),opacity .24s}
+  .scene .paper{width:965px;height:1290px;transform-origin:0 0}
+  .scene .gone{opacity:0}
+  .still,.still img{transition:none!important}
+}
 @media (max-width:640px){
+  :root{--pad:20px}
+  body{font-size:18px;padding-bottom:env(safe-area-inset-bottom)}
+  button,a{-webkit-tap-highlight-color:transparent}
+  a:active,.start button:active{background:#CFD3E2}
+
+  /* first screen: name, bunch, price, buckets */
+  .intro,.bunch,.bunch>:last-child{display:contents}
+  main>*{order:1}
+  .brand,h1,.pieces,.price,.start{order:-9;margin:0 var(--pad)}
+  .brand{padding-top:max(8px,env(safe-area-inset-top));font-size:1.35rem}
+  h1{font-size:clamp(2rem,11.4vw,3.2rem);line-height:.95;margin:2px var(--pad) 0}
+  .pieces{order:-8;margin:10px 0 0;height:clamp(230px,calc(100svh - 172px - 68.5vw),460px);z-index:2;pointer-events:none}
+  .bunch p.price{order:-7;margin:-84px var(--pad) 0;height:84px;width:112px;line-height:1.15;font-size:1.05rem;font-weight:400;position:relative;z-index:3}
+  .price b{display:block;font-size:1.95rem;line-height:1.05;letter-spacing:-.02em}
+  .price i{display:none}
+  .bunch p.hint{display:block;order:-7;align-self:flex-end;width:7.4em;height:52px;margin:-52px var(--pad) 0;font-size:1.05rem;line-height:1.2;text-align:right;color:var(--soft);position:relative;z-index:3;transition:opacity .3s}
+  .used .hint{opacity:0}
+  .start{order:-6}
+  .bunch p.start{margin:0 var(--pad);display:flex;align-items:center;gap:clamp(0px,1.2vw,4px);white-space:nowrap}
+  .start button{padding:0 clamp(2px,1vw,4px)}
+  .buckets{order:-5}
+  .bunch h2{order:-4;margin:34px var(--pad) 8px}
+  #what,#when{order:-3;margin:0 var(--pad)}
+  .bunch #when{margin-top:.5em}
+  nav{order:-2;margin:10px var(--pad) 0;padding:0}
+  .buckets ul{scroll-padding-left:0}
   .buckets li{flex-basis:29vw}
-  .buckets img{aspect-ratio:.5}
-  .bunch{display:flex;flex-direction:column;align-items:stretch;gap:0}
-  .bunch>:last-child{display:contents}
-  .bunch h2{order:-2}
-  .pieces{order:-1;height:210px;margin:4px 0 14px}
-  .weddings table{height:auto}
+  .buckets [data-k]{overflow:hidden}
+  .buckets b{font-size:clamp(14.4px,4.6vw,18.9px)}
+  .buckets :is(b,span){padding-left:clamp(6px,2.3vw,9px);padding-right:2px}
+  .buckets img{aspect-ratio:.62;transition:transform .18s}
+  .buckets [data-k]:active img,.pick button:active img{transform:translateY(-12px)}
+
+  /* the stems: photos down the left edge, the facts beside them */
+  section.list{padding-inline:0;padding-top:64px}
+  .list h2,.next>*{margin-inline:var(--pad)}
+  .cols{gap:56px;margin-top:22px}
   .list table,.list tbody{display:block}
   .list thead{display:none}
-  .list tr{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:0 14px;padding:11px 0;border-bottom:1px solid var(--line)}
+  .list tr{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;align-content:center;min-height:156px;padding:12px var(--pad) 14px 138px;border-bottom:1px solid var(--line)}
   .list :is(th,td){padding:0;border:0}
-  .list td:nth-child(2){grid-column:1;grid-row:2}
+  .list tr>th{font-size:1.28rem;line-height:1.15}
+  .list td:nth-child(3){font-size:1.28rem;line-height:1.15;font-weight:700}
   .list td:nth-child(3)::before{content:"$"}
-  .list td:nth-child(4)::after{content:" days"}
-  .list td:last-child{grid-column:1/-1}
-  .next ul{grid-template-columns:1fr 1fr}
+  .list td:nth-child(2),.list td:nth-child(4){grid-row:2;color:var(--ink)}
+  .list td:nth-child(4)::after{content:"\a0""days"}
+  .list td:last-child{grid-column:1/-1;font-size:1rem;line-height:1.35;margin-top:4px}
+  .pick{display:block;position:absolute;left:0;top:0;bottom:-1px;width:120px}
+  .pick button:first-child{display:block;width:100%;height:100%;overflow:hidden;background:var(--green)}
+  .pick img{width:100%;height:100%;object-fit:cover;transition:transform .18s}
+
+  .next h3{font-size:2.1rem;line-height:1}
+  .next ul{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:14px 0 18px;padding-inline:var(--pad);scroll-padding-inline:var(--pad);scrollbar-width:none}
+  .next li{flex:0 0 42vw;scroll-snap-align:start}
+
+  /* the bunch, small, while you read the list */
+  .mini{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;align-items:center;gap:10px;height:calc(56px + env(safe-area-inset-bottom));padding:0 var(--pad) env(safe-area-inset-bottom);background:var(--ground);border-top:1px solid var(--ink);color:var(--ink);text-decoration:none;transform:translateY(130%);visibility:hidden;transition:transform .3s cubic-bezier(.2,.8,.3,1),visibility 0s .3s}
+  .mini.up{transform:none;visibility:visible;transition-delay:0s}
+  .mini:active{background:#CFD3E2}
+  #mini-b{position:relative;align-self:flex-end;width:70px;height:62px}
+  .see{margin-left:auto;color:var(--green);text-decoration:underline;text-underline-offset:.18em}
+
+  .weddings{gap:28px 20px;padding-top:0;margin-top:72px}
   .weddings>*{grid-column:1/-1!important}
-  .weddings .wide{order:-2;height:auto;width:100vw;max-width:none;margin-left:calc(var(--pad)*-1)}
+  .weddings table{height:auto}
+  .weddings .wide,.weddings .tall,.foot-info img{width:100vw;max-width:none;margin-left:calc(var(--pad)*-1)}
+  .weddings .wide{order:-2;height:auto}
   .weddings .say{order:-1}
+  .weddings .tall{aspect-ratio:4/5;object-position:50% 14%;margin-top:12px}
   .foot-info{grid-template-columns:minmax(0,1fr)}
   .foot-info :is(th,td){padding-right:12px;white-space:normal}
   .foot-info :is(th,td):last-child{padding-right:0}
+  .foot-info img{aspect-ratio:4/5}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.new{animation:none}}
+@media (hover:none){.buckets [data-k]:hover b{text-decoration:none}}
+@media (max-width:350px){.bunch p.start{font-size:16px}}
+@media (max-height:500px) and (min-width:641px){
+  .counter{padding-bottom:12px;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}
+  h1{font-size:2.7rem;margin-top:4px}
+  nav{gap:0 14px;font-size:1.05rem}
+  .bunch{min-height:0;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);font-size:1rem;line-height:1.3}
+  .bunch h2{font-size:1.6rem}
+  .pieces{height:calc(100svh - 34px)}
+  .buckets li{flex-basis:104px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.new{animation:none}.scene,.scene img,.mini,.buckets img,.pick img{transition:none!important}}

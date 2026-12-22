@@ -16,5 +16,6 @@ vase.jpg    / @christieckim          / https://unsplash.com/photos/0IsBu45B3T8
 dried.jpg   / @insungpandora         / https://unsplash.com/photos/Vxm213warDA
 
 The narrow pictures in img/stems are crops of the photos above. dried.jpg is not used on the page.
+The loose flowers, leaves and brown paper in img/bunch are cut out of the same photos by hand and script (roses, wrapped, poppies, stock, buckets, vase, wedding). No generated images.
 
 Font: Alegreya Sans (SIL Open Font License, via Google Fonts)

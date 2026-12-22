@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Wildstem Flowers, bouquets and wedding flowers (fictional demo)</title>
 <meta name="description" content="Demo website for a fictional florist: this week's stems with sample prices, a bunch you can put together yourself, delivery times and wedding flowers. Not a real business.">
 <meta name="robots" content="noindex">
@@ -10,12 +10,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <a class="skip" href="#buckets">Skip to this week’s stems</a>
 
-<main>
+<main id="top">
   <div class="counter">
     <div class="intro">
       <p class="brand">Wildstem Flowers <small>Fictional demo</small></p>
@@ -28,6 +29,7 @@
         <h2 id="bunch-h">Your bunch</h2>
         <p id="what" aria-live="polite"></p>
         <p class="price" id="price"></p>
+        <p class="hint">Press a flower to add a stem</p>
         <p id="when"></p>
         <p class="start">Start from <button type="button" data-set="pinks">pinks</button> <button type="button" data-set="whites">whites</button> <button type="button" data-set="oranges">oranges</button> <button type="button" data-set="">nothing</button></p>
       </div>
@@ -59,25 +61,25 @@
       <table>
         <thead><tr><th scope="col">Stem</th><th scope="col">Colour</th><th scope="col" class="r">Price, $</th><th scope="col" class="r">Days in a vase</th><th scope="col">Good to know</th></tr></thead>
         <tbody>
-        <tr><th scope="row">Iceland poppy</th><td>cream, yellow</td><td class="r">3.50</td><td class="r">5</td><td>Buds open overnight. We sear the ends, so please don’t recut them.</td></tr>
-        <tr><th scope="row">Feverfew</th><td>white</td><td class="r">2.50</td><td class="r">8</td><td>Small daisies, about ten to a stem.</td></tr>
-        <tr><th scope="row">White rose</th><td>white</td><td class="r">4</td><td class="r">7</td><td>Take off any leaf that would sit in the water.</td></tr>
-        <tr><th scope="row">Hydrangea</th><td>pale blue, white</td><td class="r">9</td><td class="r">6</td><td>Drinks more than anything else here. If it droops, put the whole head under water for an hour.</td></tr>
-        <tr><th scope="row">Sea holly</th><td>blue</td><td class="r">4</td><td class="r">14</td><td>Dries well if you hang it upside down.</td></tr>
-        <tr><th scope="row">Eucalyptus</th><td>grey-green</td><td class="r">3</td><td class="r">14</td><td>Smells strongest on the first day.</td></tr>
-        <tr><th scope="row">Garden rose</th><td>old pink</td><td class="r">6.50</td><td class="r">5</td><td>The most scented rose we get, and the shortest lived.</td></tr>
-        <tr><th scope="row">Spray rose</th><td>pink</td><td class="r">4.50</td><td class="r">8</td><td>Three to five roses on each stem.</td></tr>
-        <tr><th scope="row">Peony</th><td>pink</td><td class="r">8</td><td class="r">6</td><td>Sold in bud. Give them two days in a warm room.</td></tr>
-        <tr><th scope="row">Hypericum</th><td>peach berries</td><td class="r">3</td><td class="r">12</td><td>The berries stay on after the flowers around them have finished.</td></tr>
-        <tr><th scope="row">Carnation</th><td>peach</td><td class="r">2.50</td><td class="r">14</td><td>Cut just above a joint, or it can’t drink.</td></tr>
-        <tr><th scope="row">Stock</th><td>peach</td><td class="r">4</td><td class="r">7</td><td>Smells of cloves. Change the water every day.</td></tr>
-        <tr><th scope="row">Snapdragon</th><td>coral</td><td class="r">3.50</td><td class="r">8</td><td>Opens from the bottom up. Pinch off the finished ones.</td></tr>
-        <tr><th scope="row">Tulip</th><td>orange</td><td class="r">2.50</td><td class="r">6</td><td>Keeps growing in the vase, so leave some room above it.</td></tr>
+        <tr><th scope="row"><span class="pick"><button type="button" data-add="poppy" aria-label="Add one Iceland poppy"><img src="img/stems/poppy.jpg" alt="" width="300" height="714" loading="lazy" style="object-position:50% 0%"></button><button type="button" class="less" data-less="poppy" aria-label="Take out one Iceland poppy" hidden>&minus; <i></i></button></span>Iceland poppy</th><td>cream, yellow</td><td class="r">3.50</td><td class="r">5</td><td>Buds open overnight. We sear the ends, so please don’t recut them.</td></tr>
+        <tr><th scope="row"><span class="pick"><button type="button" data-add="feverfew" aria-label="Add one feverfew"><img src="img/stems/feverfew.jpg" alt="" width="300" height="714" loading="lazy" style="object-position:50% 10%"></button><button type="button" class="less" data-less="feverfew" aria-label="Take out one feverfew" hidden>&minus; <i></i></button></span>Feverfew</th><td>white</td><td class="r">2.50</td><td class="r">8</td><td>Small daisies, about ten to a stem.</td></tr>
+        <tr><th scope="row"><span class="pick"><button type="button" data-add="white-rose" aria-label="Add one white rose"><img src="img/stems/white-rose.jpg" alt="" width="300" height="714" loading="lazy" style="object-position:50% 20%"></button><button type="button" class="less" data-less="white-rose" aria-label="Take out one white rose" hidden>&minus; <i></i></button></span>White rose</th><td>white</td><td class="r">4</td><td class="r">7</td><td>Take off any leaf that would sit in the water.</td></tr>
+        <tr><th scope="row"><span class="pick"><button type="button" data-add="hydrangea" aria-label="Add one hydrangea"><img src="img/stems/hydrangea.jpg" alt="" width="300" height="714" loading="lazy" style="object-position:50% 5%"></button><button type="button" class="less" data-less="hydrangea" aria-label="Take out one hydrangea" hidden>&minus; <i></i></button></span>Hydrangea</th><td>pale blue, white</td><td class="r">9</td><td class="r">6</td><td>Drinks more than anything else here. If it droops, put the whole head under water for an hour.</td></tr>
+        <tr><th scope="row"><span class="pick"><button type="button" data-add="sea-holly" aria-label="Add one sea holly"><img src="img/stems/sea-holly.jpg" alt="" width="300" height="714" loading="lazy" style="object-position:50% 0%"></button><button type="button" class="less" data-less="sea-holly" aria-label="Take out one sea holly" hidden>&minus; <i></i></button></span>Sea holly</th><td>blue</td><td class="r">4</td><td class="r">14</td><td>Dries well if you hang it upside down.</td></tr>
+        <tr><th scope="row"><span class="pick"><button type="button" data-add="eucalyptus" aria-label="Add one eucalyptus"><img src="img/stems/eucalyptus.jpg" alt="" width="300" height="714" loading="lazy" style="object-position:50% 0%"></button><button type="button" class="less" data-less="eucalyptus" aria-label="Take out one eucalyptus" hidden>&minus; <i></i></button></span>Eucalyptus</th><td>grey-green</td><td class="r">3</td><td class="r">14</td><td>Smells strongest on the first day.</td></tr>
+        <tr><th scope="row"><span class="pick"><button type="button" data-add="garden-rose" aria-label="Add one garden rose"><img src="img/stems/garden-rose.jpg" alt="" width="300" height="714" loading="lazy" style="object-position:50% 5%"></button><button type="button" class="less" data-less="garden-rose" aria-label="Take out one garden rose" hidden>&minus; <i></i></button></span>Garden rose</th><td>old pink</td><td class="r">6.50</td><td class="r">5</td><td>The most scented rose we get, and the shortest lived.</td></tr>
+        <tr><th scope="row"><span class="pick"><button type="button" data-add="spray-rose" aria-label="Add one spray rose"><img src="img/stems/spray-rose.jpg" alt="" width="300" height="714" loading="lazy" style="object-position:50% 75%"></button><button type="button" class="less" data-less="spray-rose" aria-label="Take out one spray rose" hidden>&minus; <i></i></button></span>Spray rose</th><td>pink</td><td class="r">4.50</td><td class="r">8</td><td>Three to five roses on each stem.</td></tr>
+        <tr><th scope="row"><span class="pick"><button type="button" data-add="peony" aria-label="Add one peony"><img src="img/stems/peony.jpg" alt="" width="300" height="714" loading="lazy" style="object-position:50% 0%"></button><button type="button" class="less" data-less="peony" aria-label="Take out one peony" hidden>&minus; <i></i></button></span>Peony</th><td>pink</td><td class="r">8</td><td class="r">6</td><td>Sold in bud. Give them two days in a warm room.</td></tr>
+        <tr><th scope="row"><span class="pick"><button type="button" data-add="hypericum" aria-label="Add one hypericum"><img src="img/stems/hypericum.jpg" alt="" width="300" height="714" loading="lazy" style="object-position:50% 0%"></button><button type="button" class="less" data-less="hypericum" aria-label="Take out one hypericum" hidden>&minus; <i></i></button></span>Hypericum</th><td>peach berries</td><td class="r">3</td><td class="r">12</td><td>The berries stay on after the flowers around them have finished.</td></tr>
+        <tr><th scope="row"><span class="pick"><button type="button" data-add="carnation" aria-label="Add one carnation"><img src="img/stems/carnation.jpg" alt="" width="300" height="714" loading="lazy" style="object-position:50% 35%"></button><button type="button" class="less" data-less="carnation" aria-label="Take out one carnation" hidden>&minus; <i></i></button></span>Carnation</th><td>peach</td><td class="r">2.50</td><td class="r">14</td><td>Cut just above a joint, or it can’t drink.</td></tr>
+        <tr><th scope="row"><span class="pick"><button type="button" data-add="stock" aria-label="Add one stock"><img src="img/stems/stock.jpg" alt="" width="300" height="714" loading="lazy" style="object-position:50% 0%"></button><button type="button" class="less" data-less="stock" aria-label="Take out one stock" hidden>&minus; <i></i></button></span>Stock</th><td>peach</td><td class="r">4</td><td class="r">7</td><td>Smells of cloves. Change the water every day.</td></tr>
+        <tr><th scope="row"><span class="pick"><button type="button" data-add="snapdragon" aria-label="Add one snapdragon"><img src="img/stems/snapdragon.jpg" alt="" width="300" height="714" loading="lazy" style="object-position:50% 50%"></button><button type="button" class="less" data-less="snapdragon" aria-label="Take out one snapdragon" hidden>&minus; <i></i></button></span>Snapdragon</th><td>coral</td><td class="r">3.50</td><td class="r">8</td><td>Opens from the bottom up. Pinch off the finished ones.</td></tr>
+        <tr><th scope="row"><span class="pick"><button type="button" data-add="tulip" aria-label="Add one tulip"><img src="img/stems/tulip.jpg" alt="" width="300" height="714" loading="lazy" style="object-position:50% 16%"></button><button type="button" class="less" data-less="tulip" aria-label="Take out one tulip" hidden>&minus; <i></i></button></span>Tulip</th><td>orange</td><td class="r">2.50</td><td class="r">6</td><td>Keeps growing in the vase, so leave some room above it.</td></tr>
         </tbody>
       </table>
       <div class="next">
         <h3>Next week</h3>
-        <ul>
+        <ul data-pan>
         <li><img src="img/stems/orange-rose.jpg" alt="" width="300" height="714" loading="lazy">Orange rose, 4.50</li>
         <li><img src="img/stems/white-stock.jpg" alt="" width="300" height="714" loading="lazy">White stock, 4</li>
         <li><img src="img/stems/chrysanthemum.jpg" alt="" width="300" height="714" loading="lazy">Chrysanthemum, 5</li>
@@ -87,6 +89,8 @@
       </div>
     </div>
   </section>
+
+  <a class="mini" id="mini" href="#top"><span id="mini-b"></span><b id="mini-t"></b><span class="see">Look at it</span></a>
 
   <section class="weddings" id="weddings">
     <img class="wide" src="img/wedding.jpg" alt="Loose white and green bridal bouquet with eucalyptus and blue sea holly" width="1100" height="734" loading="lazy">
@@ -135,6 +139,6 @@
 <footer>
   <p><strong>Wildstem Flowers is a concept demo, not a real business.</strong> The name, address, hours, services and prices are sample content. Photos are from <a href="https://unsplash.com">Unsplash</a>, credited in CREDITS.txt. Website by <a href="https://heipisinging.com/shop">heipisinging.com</a>.</p>
 </footer>
-<script src="bunch.js?v=2"></script>
+<script src="bunch.js?v=3"></script>
 </body>
 </html>
