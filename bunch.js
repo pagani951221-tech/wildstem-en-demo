@@ -1,9 +1,7 @@
-// Press a flower in the buckets and it goes into the bunch. Prices and names are on the buttons.
+// Press a flower in the list and it goes into the bunch. Prices, names and care notes are on the buttons.
 (() => {
-  const $ = id => document.getElementById(id);
-  const buckets = $('buckets'), box = $('pieces');
-  const stem = {};
-  buckets.querySelectorAll('[data-k]').forEach(b => { stem[b.dataset.k] = { btn: b, one: b.dataset.one, many: b.dataset.many, price: +b.dataset.price, y: b.dataset.y.split(' ') }; });
+  const $ = id => document.getElementById(id), box = $('pieces'), stem = {};
+  document.querySelectorAll('#stems [data-k]').forEach(b => { stem[b.dataset.k] = b.dataset; });
   const SETS = {
     pinks: 'garden-rose peony spray-rose garden-rose feverfew eucalyptus spray-rose peony garden-rose feverfew eucalyptus',
     whites: 'white-rose hydrangea white-rose feverfew sea-holly white-rose eucalyptus feverfew poppy sea-holly eucalyptus eucalyptus',
@@ -11,52 +9,9 @@
     '': ''
   };
   const TYING = 6, MOST = 30; // more than 30 stems is too thick to tie as one bunch
-  let bunch = [], used = false;
+  let bunch = [];
 
-  /* one photo per stem, in columns that fill from the middle outwards */
-  const WIDE = [1, 1.26, .86, 1.14, .82, 1.2, .94], TALL = [1.15, 1.5, .95, 1.35, 1.1, 1.55, 1, 1.3, .9, 1.45, 1.2];
-  const GAP = 3, LARGEST = 100;
-  const draw = added => {
-    box.hidden = !bunch.length;
-    box.style.height = ''; // back to the full height from the stylesheet, to measure it
-    const W = box.clientWidth, H = box.clientHeight;
-    const seen = {}, pieces = bunch.map((k, i) => {
-      seen[k] = (seen[k] || 0) + 1;
-      return { k, y: stem[k].y[seen[k] % 2 ? 0 : 1], tall: TALL[i % TALL.length], last: i === bunch.length - 1 };
-    });
-    // try every number of columns and keep the one with large photos in a compact shape
-    let best = { score: 0, cols: [], high: 0 };
-    for (let c = 1; c <= pieces.length; c++) {
-      const cols = Array.from({ length: c }, (_, j) => ({ off: Math.abs(j - (c - 1) / 2), wide: WIDE[j % WIDE.length], pieces: [] }));
-      const middleFirst = [...cols].sort((p, q) => p.off - q.off);
-      pieces.forEach((p, i) => middleFirst[i % c].pieces.push(p));
-      const wide = cols.reduce((s, col) => s + col.wide, 0), sums = cols.map(col => col.pieces.reduce((s, p) => s + p.tall, 0));
-      const mean = sums.reduce((s, t) => s + t, 0) / c;
-      cols.forEach((col, j) => { col.fit = (mean / sums[j]) ** .75; }); // nearly even columns, so none sticks out
-      const tall = sums.map((t, j) => t * cols[j].fit);
-      const size = Math.min(LARGEST, (W - GAP * (c - 1)) / wide, ...tall.map((t, j) => (H - GAP * (cols[j].pieces.length - 1)) / t));
-      const high = Math.max(...tall.map((t, j) => t * size + GAP * (cols[j].pieces.length - 1))), shape = wide * size / high;
-      const score = size * Math.min(shape, 1 / shape) ** .25;
-      if (score > best.score) best = { score, size, cols, high };
-    }
-    box.style.height = best.high + 'px';
-    box.replaceChildren(...best.cols.map(col => {
-      const div = document.createElement('div');
-      div.append(...col.pieces.map(p => {
-        const img = new Image();
-        img.decoding = 'sync'; img.alt = ''; img.src = `img/stems/${p.k}.jpg`;
-        img.style.cssText = `width:${col.wide * best.size}px;height:${p.tall * col.fit * best.size}px;object-position:50% ${p.y}%`;
-        if (added && p.last) img.className = 'new';
-        return img;
-      }));
-      return div;
-    }));
-  };
-
-  /* On phones the bunch is the flowers themselves, cut out of the photos, gathered in the brown paper from wrapped.jpg.
-     Sizes are in one unit: the paper is 965 wide. at: 0 tall and at the back, 1 towards the edge, 2 in the middle. */
-  const still = matchMedia('(prefers-reduced-motion:reduce)');
-  const phone = matchMedia('(max-width:820px),(max-height:500px)');
+  /* the flowers are cut out of photos and gathered in brown paper. One unit for all sizes: the paper is 965 wide. at: 0 tall and at the back, 1 towards the edge, 2 in the middle */
   const CUT = {
     'poppy': { r: 96, at: 1, cuts: [['poppy-1', 233, 223], ['poppy-2', 253, 212], ['poppy-3', 223, 175]] },
     'feverfew': { r: 92, at: 1, cuts: [['feverfew-1', 230, 222], ['feverfew-2', 222, 200]] },
@@ -135,55 +90,36 @@
     heads.forEach(place);
   };
 
-  const paint = (added, from) => phone.matches ? gather(from) : draw(added);
-  addEventListener('resize', () => paint());
+  addEventListener('resize', () => gather());
 
-  const show = (added, note = '', from) => {
+  const show = (note = '', from) => {
     const count = {};
     bunch.forEach(k => { count[k] = (count[k] || 0) + 1; });
     for (const k in stem) {
-      document.querySelectorAll(`[data-less="${k}"]`).forEach(less => {
-        less.hidden = !count[k];
-        less.querySelector('i').textContent = count[k] || '';
-        less.previousElementSibling.classList.toggle('in', !!count[k]);
-      });
+      const less = document.querySelector(`[data-less="${k}"]`);
+      less.hidden = !count[k]; less.querySelector('i').textContent = count[k] || '';
     }
     const words = Object.entries(count).map(([k, c]) => `${c} ${c > 1 ? stem[k].many : stem[k].one}`.replace(/ /g, '\u00a0'));
-    $('what').textContent = note + (words.length ? words.join(', ') + '.' : 'Nothing in it yet. Press a flower to add a stem.');
-    const sum = bunch.reduce((s, k) => s + stem[k].price, 0) + TYING;
-    const dollars = `$${sum % 1 ? sum.toFixed(2) : sum}`;
-    $('price').innerHTML = bunch.length ? `<b>${dollars}<i>,</i></b> tied and wrapped` : '';
-    document.body.classList.toggle('used', used && bunch.length > 0); // the hint on phones goes after the first stem
-    box.setAttribute('aria-label', `Photos of the stems in your bunch, ${bunch.length} in all`);
-    paint(added, from);
-    $('mini-t').textContent = bunch.length ? `${bunch.length} ${bunch.length > 1 ? 'stems' : 'stem'}, ${dollars}` : 'Nothing in your bunch';
-    if (phone.matches) setTimeout(() => { // the same scene, small
-      const c = scene.cloneNode(true), f = +scene.style.transform.match(/scale\((.+)\)/)[1], z = 62 / box.clientHeight;
-      c.classList.add('still'); c.querySelectorAll('.gone').forEach(i => i.remove());
-      c.style.transform = `translate(35px,0) scale(${z}) ${scene.style.transform.replace(/translate\([^,]+,/, 'translate(0px,')}`;
-      $('mini-b').replaceChildren(c);
-    });
+    $('what').textContent = note + (words.length ? words.join(', ') + '.' : 'Nothing in it yet.');
+    const sum = bunch.reduce((s, k) => s + +stem[k].price, 0) + TYING;
+    $('price').innerHTML = bunch.length ? `<b>$${sum % 1 ? sum.toFixed(2) : sum}</b> tied and wrapped, ${bunch.length} ${bunch.length > 1 ? 'stems' : 'stem'}` : '&nbsp;';
+    box.setAttribute('aria-label', words.length ? `Your bunch: ${words.join(', ')}` : 'Empty brown paper');
+    gather(from);
   };
-
-  // the strip of buckets, and on phones the pictures in the stem list too
-  document.querySelector('main').addEventListener('click', e => {
-    const add = e.target.closest('[data-k],[data-add]'), less = e.target.closest('[data-less]');
+  $('stems').addEventListener('click', e => {
+    const add = e.target.closest('[data-k]'), less = e.target.closest('[data-less]');
     if (add) {
-      if (bunch.length >= MOST) return show(false, `${MOST} stems is as thick as we can tie. `);
-      bunch.push(add.dataset.k || add.dataset.add);
-      used = true;
-      const b = add.getBoundingClientRect();
-      show(true, '', add.dataset.k && { x: b.left + b.width / 2, y: b.top + b.height / 3 });
-      if (phone.matches && !still.matches) navigator.vibrate?.(8);
+      if (bunch.length >= MOST) return show(`${MOST} stems is as thick as we can tie. `);
+      bunch.push(add.dataset.k); $('note').textContent = add.dataset.note;
+      const b = add.getBoundingClientRect(); show('', { x: b.left + 28, y: b.top + b.height / 2 });
     } else if (less) {
-      bunch.splice(bunch.lastIndexOf(less.dataset.less), 1);
-      show(false);
+      bunch.splice(bunch.lastIndexOf(less.dataset.less), 1); show();
       if (less.hidden) less.previousElementSibling.focus({ preventScroll: true });
     }
   });
   document.querySelector('.start').addEventListener('click', e => {
     const b = e.target.closest('[data-set]');
-    if (b) { bunch = SETS[b.dataset.set].split(' ').filter(Boolean); show(false); }
+    if (b) { bunch = SETS[b.dataset.set].split(' ').filter(Boolean); show(); }
   });
 
   // next delivery, from the same times as the delivery table (13:00 on weekdays, 11:00 on Saturday, none on Sunday)
@@ -196,15 +132,12 @@
   console.assert(next(new Date(2026, 0, 3, 12)).endsWith('Monday.') && next(new Date(2026, 0, 2, 9)).endsWith('today.'), 'next delivery');
   $('when').textContent = next(new Date());
 
-  // while the stem list is on screen and the bunch is not, a small copy of it waits at the bottom
-  const mini = $('mini'), on = new Map(), watch = new IntersectionObserver(es => {
-    es.forEach(e => on.set(e.target, e.isIntersecting));
-    mini.classList.toggle('up', on.get($('list')) && !on.get(box) && !on.get(buckets) && !on.get($('weddings')));
-  });
-  [$('list'), box, buckets, $('weddings')].forEach(el => watch.observe(el));
 
-  bunch = SETS.pinks.split(' ');
-  show(false);
-  // the other flowers are fetched once the page has settled, so they are there when pressed
-  addEventListener('load', () => phone.matches && setTimeout(() => Object.values(CUT).forEach(c => c.cuts.forEach(([f]) => { new Image().src = `img/bunch/${f}.webp`; })), 1200));
+  // the pictures are fetched when the section comes near
+  const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); bunch = SETS.pinks.split(' '); show(); } }, { rootMargin: '1200px' });
+  io.observe(box);
+
+  // the header gets a solid ground once the story is over
+  const head = $('head'), story = document.querySelector('.story'), ground = () => head.classList.toggle('past', scrollY > story.offsetTop + story.offsetHeight - 90);
+  addEventListener('scroll', ground, { passive: true }); ground();
 })();

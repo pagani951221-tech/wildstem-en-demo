@@ -15,7 +15,9 @@ wrapped.jpg / @jessiedaniella        / https://unsplash.com/photos/aiNU4cA4UzQ
 vase.jpg    / @christieckim          / https://unsplash.com/photos/0IsBu45B3T8
 dried.jpg   / @insungpandora         / https://unsplash.com/photos/Vxm213warDA
 
-The narrow pictures in img/stems are crops of the photos above. dried.jpg is not used on the page.
+Used on the page now: wedding.jpg, and crops of the others as small pictures in img/stems. The other full photos are kept in the folder but not shown.
 The loose flowers, leaves and brown paper in img/bunch are cut out of the same photos by hand and script (roses, wrapped, poppies, stock, buckets, vase, wedding). No generated images.
+
+The rose, the bunch, the paper and the string are 3D models made for this page. Everything is worked out by the scripts in src/ (shapes in Python, pictures and light with Blender Cycles, page with three.js, MIT License, https://threejs.org). The surface maps are drawn by src/maps5.py. The pictures s0 to s6, m0 to m6, p-l, p-m and bunch.webp in img are stills of the same scene.
 
 Font: Alegreya Sans (SIL Open Font License, via Google Fonts)
