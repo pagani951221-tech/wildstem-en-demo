@@ -21,3 +21,12 @@ The loose flowers, leaves and brown paper in img/bunch are cut out of the same p
 The rose, the bunch, the paper and the string are 3D models made for this page. Everything is worked out by the scripts in src/ (shapes in Python, pictures and light with Blender Cycles, page with three.js, MIT License, https://threejs.org). The surface maps are drawn by src/maps5.py. The pictures s0 to s6, m0 to m6, p-l, p-m and bunch.webp in img are stills of the same scene.
 
 Font: Alegreya Sans (SIL Open Font License, via Google Fonts)
+
+Photo version (s-photo.html), photographs in ph/: Unsplash, Unsplash License (https://unsplash.com/license), downloaded 2026-12-24
+dried   / @insungpandora     / https://unsplash.com/photos/Vxm213warDA
+vase    / @christieckim      / https://unsplash.com/photos/0IsBu45B3T8
+roses   / @rikonavt          / https://unsplash.com/photos/oEWdQsbRVZk
+wrapped / @jessiedaniella    / https://unsplash.com/photos/aiNU4cA4UzQ
+wedding / @nikkigibson102719 / https://unsplash.com/photos/UQl_-yabQiA
+hero    / @jessiedaniella    / https://unsplash.com/photos/QLuleNy8LMM
+They are cropped; plain backgrounds are widened, and some subjects are also used as a cut-out in front of the words. No AI-generated images.

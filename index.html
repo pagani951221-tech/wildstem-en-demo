@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en" class="no3d">
 <head>
+<style>@view-transition{navigation:auto}</style>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
@@ -12,10 +13,13 @@
 <script>setTimeout(()=>{const f=document.getElementById('gf');if(f&&!f.sheet){const n=f.cloneNode();n.media='print';n.onload=()=>n.media='all';f.replaceWith(n)}},1200)</script><link id="gf" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700;800&display=swap">
 <link rel="stylesheet" href="style.css?v=12">
 <noscript><style>.made,.start,#note{display:none}.bunch{grid-template-columns:1fr}</style></noscript>
+<style>body>.ver{--vb:#EEF0F6;--vk:#1D2B22;--vg:clamp(18px,4vw,64px);display:flex;align-items:center;gap:2px;height:44px;margin:0;border-radius:0;padding:0 var(--vg);background:var(--vb);color:var(--vk);font-size:15px;line-height:1}.ver span{margin-right:auto}body>nav.ver a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;color:inherit;text-decoration:none}body>nav.ver a:last-child{margin-right:-10px}body>nav.ver a:hover{text-decoration:underline;text-underline-offset:7px}body>nav.ver a[aria-current]{font-weight:var(--vw,600);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:7px}div.hd{position:sticky;top:0;z-index:5;height:0}div.hd>header{position:absolute}@media(max-width:1023px),(max-height:520px){[data-sw] body>nav.ver{position:absolute;top:0;right:0;z-index:6;height:var(--hh,60px);background:none}[data-sw] .ver span{display:none}[data-sw] .hd :is(nav,.btn){transition:opacity .2s,visibility .2s}[data-top] .hd :is(nav,.btn){opacity:0;visibility:hidden}}@media(min-width:1023.1px) and (min-height:520.1px){[data-sw] #cap .c0{translate:0 -44px}}</style>
+<script>(r=>{const f=()=>r.toggleAttribute('data-top',scrollY<36);r.dataset.sw='';f();addEventListener('scroll',f,{passive:true});addEventListener('DOMContentLoaded',()=>{const v=document.querySelector('.ver'),h=document.querySelector('.hd>header'),g=()=>v.style.setProperty('--hh',h.offsetHeight+'px');g();addEventListener('resize',g)})})(document.documentElement)</script>
 </head>
 <body>
 <a class="skip" href="#bunch">Skip to your bunch</a>
-<header id="head"><a class="name" href="#top">Wildstem Flowers</a><small>Fictional demo</small><nav><a href="#weddings">Weddings</a><a href="#delivery">Delivery</a><a class="btn" href="#bunch">Make a bunch</a></nav></header>
+<nav class="ver" aria-label="Versions of this demo"><span>Fictional demo, two versions</span><a href="./" aria-current="page">3D</a><a href="s-photo.html">Photos</a></nav>
+<div class="hd"><header id="head"><a class="name" href="#top">Wildstem Flowers</a><small>Fictional demo</small><nav><a href="#weddings">Weddings</a><a href="#delivery">Delivery</a><a class="btn" href="#bunch">Make a bunch</a></nav></header></div>
 <main>
 <section class="story" id="top">
  <div class="pin">
